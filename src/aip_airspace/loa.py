@@ -13,7 +13,9 @@ def make_loa_add(loa: dict, feature: dict, volume: dict) -> dict:
     lower = parse_level(volume["lower"])
 
     return {
-        "id": uuid5(NAMESPACE_URL, f"asselect.uk/loa/add/{volume['name']}"),
+        "id": uuid5(
+            NAMESPACE_URL, f"asselect.uk/loa/add/{loa['name']}/{volume['name']}"
+        ),
         "loa_name": loa["name"],
         "name": volume["name"],
         "type": feature["type"],
@@ -37,7 +39,9 @@ def make_loa_replace(
     airspace = airspace_gdf.loc[feature["aref"]]
 
     return {
-        "id": uuid5(NAMESPACE_URL, f"asselect.uk/loa/replace/{volume['name']}"),
+        "id": uuid5(
+            NAMESPACE_URL, f"asselect.uk/loa/replace/{loa['name']}/{volume['name']}"
+        ),
         "loa_name": loa["name"],
         "aref": feature["aref"],
         "name": volume["name"],
